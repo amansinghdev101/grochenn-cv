@@ -63,6 +63,19 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### 4. Download AI Models (Automatic)
+
+**Recommended - Automatic Download:**
+```bash
+python setup_models.py
+```
+
+This will automatically download the required YOLOv8 model (22MB) with a progress bar.
+Choose option 1 for quick setup, or option 2 to include SAM2 for auto-labeling.
+
+**Alternative - Manual Download:**
+See `INSTALL.md` or `models/README.md` for manual download instructions.
+
 **GPU Acceleration (NVIDIA):**
 ```bash
 # For CUDA 11.8
