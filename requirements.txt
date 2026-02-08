@@ -1,0 +1,44 @@
+# GROCHENN - AI Product Detection System
+# Complete dependencies for desktop application
+
+# Core Computer Vision
+opencv-python>=4.8.0
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Segmentation (SAM2)
+segment-anything>=1.0
+# Note: For SAM2, use: pip install git+https://github.com/facebookresearch/segment-anything-2.git
+
+# PyQt6 - Desktop UI
+PyQt6>=6.6.0
+PyQt6-sip>=13.6.0
+
+# Hardware Communication
+pyserial>=3.5
+
+# Data Processing & Export
+pandas>=2.0.0
+openpyxl>=3.1.0
+PyYAML>=6.0
+
+# Utilities
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Audio/Voice Recognition
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.13
+
+# Manual Labeling (Optional)
+labelImg>=1.8.6
+
+# GPU Acceleration (Optional - Install from https://pytorch.org/)
+# For CUDA 11.8:
+# torch>=2.0.0+cu118
+# torchvision>=0.15.0+cu118
+
+# Development (Optional)
+# pytest>=7.4.0
+# black>=23.0.0

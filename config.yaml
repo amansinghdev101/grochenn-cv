@@ -1,0 +1,96 @@
+# GROCHENN Product Identifier - Configuration File
+# All settings configured here
+
+app:
+  name: "GROCHENN Product Identifier"
+  version: "1.0.0"
+  window_title: "AI Product Detection & Data Logger"
+
+camera:
+  source: 0  # 0 = default webcam, or IP camera URL
+  resolution: [1920, 1080]  # [width, height]
+  fps: 30
+  frame_skip: 2  # Process every 2nd frame for performance
+  auto_focus: true
+  exposure: -1  # -1 = auto, or manual value
+
+detection:
+  model_path: "models/unified_model_v1.pt"
+  confidence_threshold: 0.7  # 0.0 to 1.0
+  nms_threshold: 0.45  # Non-maximum suppression
+  device: "cuda"  # "cuda" for GPU, "cpu" for CPU
+  max_detections: 10  # Maximum objects per frame
+  debounce_time: 2.0  # seconds - minimum gap between same object detection
+
+training:
+  base_model: "yolov8s.pt"  # yolov8n.pt, yolov8s.pt, yolov8m.pt
+  epochs: 100
+  batch_size: 16
+  image_size: 640
+  augmentation: true
+  train_val_split: 0.8  # 80% training, 20% validation
+  patience: 15  # Early stopping patience
+  sam2_checkpoint: "models/sam_vit_h_4b8939.pth"
+  min_images_per_product: 30  # Minimum images for training
+
+rotating_disk:
+  enabled: true
+  port: "COM3"  # Serial port - Windows: COM3, Linux: /dev/ttyUSB0
+  baud_rate: 9600
+  rotation_steps: 36  # 360 degrees / 36 = 10 degrees per step
+  rotation_speed: 50  # 0-100, motor speed percentage
+  capture_delay: 1.0  # seconds - settling time after rotation
+  home_on_start: true  # Calibrate home position on startup
+  multi_lighting: false  # Multiple lighting conditions capture
+
+logging:
+  enabled: true
+  log_directory: "logs"
+  archive_days: 30  # Archive logs older than 30 days
+  buffer_size: 100  # In-memory buffer size before flush
+  save_images: false  # Save images with detections
+  image_directory: "logs/images"
+
+sku:
+  prefix: "PROD"
+  separator: "_"
+  number_padding: 3  # 001, 002, 003, etc.
+  include_date: false  # Include date in SKU
+  date_format: "%Y%m%d"  # YYYYMMDD format
+
+ui:
+  theme: "light"  # "light" or "dark"
+  font_size: 10
+  show_fps: true
+  show_confidence: true
+  bbox_color: [0, 255, 0]  # RGB - Green
+  bbox_thickness: 2
+  label_font_size: 0.6
+  fullscreen: false
+  window_size: [1280, 720]  # [width, height]
+
+export:
+  formats: ["json", "csv", "excel"]  # Available export formats
+  default_format: "json"
+  include_images: false
+  compress_archive: true  # Create ZIP archive
+
+notifications:
+  enabled: true
+  sound_on_detection: false
+  sound_file: "assets/beep.wav"
+  show_popup: false
+
+advanced:
+  multi_threading: true
+  thread_pool_size: 4
+  gpu_memory_fraction: 0.8  # How much GPU memory to use
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  auto_update_model: false  # Automatically update model after training
+
+trigger:
+  enabled: false  # Enable ESP32/Serial trigger system by default
+  timeout_seconds: 10  # Auto-stop detection after seconds of inactivity
+  serial_port: "COM21"  # Serial port for ESP32 connection
+  baud_rate: 115200  # ESP32 serial baud rate
+  mode: "terminal"  # "terminal" for testing, "serial" for ESP32

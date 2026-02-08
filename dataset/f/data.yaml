@@ -1,0 +1,6 @@
+path: C:\Users\amant\Desktop\grochen\dataset\f
+train: images/train
+val: images/val
+nc: 1
+names:
+- f

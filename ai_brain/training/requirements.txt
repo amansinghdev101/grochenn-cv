@@ -1,0 +1,29 @@
+# AI Product Trainer - Dependencies
+# सभी training scripts के लिए required packages
+
+# Core dependencies
+opencv-python>=4.8.0
+ultralytics>=8.0.0
+PyYAML>=6.0
+
+# Manual labeling
+labelImg>=1.8.6
+
+# SAM assisted labeling
+segment-anything>=1.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# GUI (Tkinter is included with Python by default)
+# Linux users: sudo apt-get install python3-tk
+
+# Additional utilities
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Optional: For better performance
+# CUDA-enabled PyTorch (if GPU available):
+# torch>=2.0.0+cu118
+# torchvision>=0.15.0+cu118
+# Install from: https://pytorch.org/get-started/locally/
+

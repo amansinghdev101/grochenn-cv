@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "sku": "PROD_001",
+      "name": "f",
+      "category": "General",
+      "class_id": 80,
+      "date_added": "2025-12-19T10:52:00.000000",
+      "training_images": 30,
+      "model_confidence_avg": 0.0,
+      "detection_count": 0,
+      "last_detected": null,
+      "active": true,
+      "last_updated": "2025-12-19T10:52:00.000000"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2025-12-19T10:52:00.000000",
+    "total_products": 1
+  }
+}

@@ -1,0 +1,157 @@
+# GROCHENN - Git Ignore File
+# Exclude large AI models, datasets, logs, and temporary files
+
+# ===== AI Models (Large Files) =====
+# SAM2 checkpoint (~2.4GB)
+models/sam_vit_h_4b8939.pth
+models/sam2_checkpoint.pth
+models/*.pth
+
+# YOLO models (large pretrained models)
+*.pt
+!yolo11n.pt
+# Keep small base models if needed, exclude trained models
+models/unified_model_v*.pt
+models/yolov8m.pt
+models/yolov8l.pt
+models/yolov8x.pt
+
+# Model backups
+*.pt.backup
+*.pth.backup
+
+# ===== Training Data & Datasets =====
+# Training datasets (can be large)
+dataset/*/images/
+dataset/*/labels/
+dataset/*/train/
+dataset/*/val/
+dataset/*/test/
+
+# Keep dataset structure but not the actual images
+!dataset/*/.gitkeep
+
+# ===== Logs & Output =====
+# Detection logs
+logs/*.json
+logs/images/
+logs/archive/
+
+# Training logs
+runs/
+wandb/
+
+# ===== Python =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ===== IDEs & Editors =====
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# Cursor
+.cursor/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# ===== OS Files =====
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ===== Application Specific =====
+# Product database (may contain sensitive data)
+# Uncomment if you don't want to share your product database
+# data/products.json
+
+# Configuration with sensitive info
+# Uncomment if config contains API keys or secrets
+# config.yaml
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Audio files (if large)
+*.wav
+*.mp3
+!assets/*.wav
+
+# Video recordings
+*.mp4
+*.avi
+*.mov
+
+# ===== Hardware =====
+# Arduino build files
+arduino/build/
+arduino/*.hex
+
+# ESP32 build files
+esp32_*/build/
+esp32_*/.pio/
+
+# ===== Keep Important Files =====
+# Keep README and documentation
+!README.md
+!*.md
+
+# Keep requirements
+!requirements.txt
+
+# Keep config template
+!config.yaml.example
